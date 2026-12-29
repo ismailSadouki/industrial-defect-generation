@@ -1,0 +1,8 @@
+{
+  "No Defect": 0,
+  "Spaghetti": 1,
+  "Stringing": 2,
+  "Warping": 3,
+  "Layer Shifting": 4,
+  "Under Extrusion": 5
+}
