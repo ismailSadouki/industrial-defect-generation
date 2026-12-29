@@ -19,3 +19,6 @@ results/
 
 # OS
 .DS_Store
+
+# Extracted dataset (large files; do not commit)
+data/
