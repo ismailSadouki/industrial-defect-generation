@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Experiments
+checkpoints/
+synth/
+runs/
+results/
+
+# Large data files
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
