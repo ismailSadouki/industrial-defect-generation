@@ -1,0 +1,40 @@
+# Shared project configuration
+
+project:
+  name: industrial_defect_generation
+
+image:
+  channels: 3
+  height: 64
+  width: 64
+  resolution: 64
+
+tensor:
+  layout: NCHW
+  dtype: float32
+  min_value: -1.0
+  max_value: 1.0
+
+data:
+  num_classes: 6
+  train_sizes: [20, 100]
+  valid_size: 2109
+  test_size: 2152
+
+seeds:
+  base: 42
+  classifier: [0, 1, 2]
+
+training:
+  amp: true
+  num_workers: 2
+
+paths:
+  data: data/
+  data_prep: data_prep/
+  configs: configs/
+  checkpoints: checkpoints/
+  synthetic: synth/
+  results: results/
+  reports: reports/
+  figures: figures/
