@@ -1,35 +1,39 @@
-# GPU Benchmark Results
+# Training Benchmarks
 
 Date: 2026-12-29
 
-## ResNet-18 classifier
+## Conditional DDPM
 
-| Parameter | Value |
+### Environment
+- GPU: NVIDIA RTX 3050 Laptop GPU (4 GB)
+- PyTorch: 2.4.1+cu121
+- Precision: Automatic Mixed Precision (AMP)
+- Model: ConditionalUNet
+- Base channels: 64
+- Diffusion steps: 1000
+- Optimizer: Adam
+- Learning rate: 0.0002
+
+### Benchmark configuration
+- Dataset: train100
+- Batch size: 16
+- Warm-up steps: 2
+- Measured steps: 20
+
+### Results
+
+| Metric | Result |
 |---|---:|
-| Input resolution | 64x64 RGB |
-| Batch size | 64 |
-| Precision | AMP (CUDA) |
-| Warm-up steps | 5 |
-| Measured steps | 20 |
-| Seconds per step | 0.1165 |
-| Peak allocated GPU memory | 0.263 GB |
-| train100 steps per epoch | 10 |
-| Estimated epoch time | 1.17 seconds |
+| Mean training step | 0.146 s |
+| Peak allocated VRAM | 0.88 GB |
+| train20 batches per epoch | 8 |
+| train20 estimated training time | 1.17 s |
+| train100 batches per epoch | 38 |
+| train100 estimated training time | 5.55 s |
 
-### Notes
+### Decision
+Batch size 16 is viable. No OOM occurred, so no batch-size
+reduction is necessary.
 
-- Each measured step includes forward pass, cross-entropy loss,
-  backward pass, and optimizer update.
-- Timing excludes warm-up.
-- Peak memory is PyTorch allocated memory, not total GPU usage.
-- Epoch duration is estimated from step time and DataLoader length.
-- Validation and checkpoint overhead are excluded.
-- The benchmark skips partial batches to maintain batch size 64.
-
-### Hardware metadata
-
-| Component | Value |
-|---|---|
-| GPU | NVIDIA GeForce RTX 3050 Laptop GPU |
-| Total VRAM | 4096 MiB (4 GB) |
-| NVIDIA driver | 610.43.02 |
+Epoch estimates include training steps only. They exclude
+validation, checkpoint saving, and sample generation.

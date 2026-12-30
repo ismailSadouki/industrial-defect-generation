@@ -1012,6 +1012,7 @@ def ddim_step(
         x_t - torch.sqrt(1.0 - alpha_t) * predicted_noise
     ) / torch.sqrt(alpha_t)
 
+
     x_s = (
         torch.sqrt(alpha_s) * x0_pred
         + torch.sqrt(1.0 - alpha_s) * predicted_noise
