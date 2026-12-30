@@ -20,6 +20,7 @@ from common.core import (
     seed_everything,
 )
 from data_pipeline import create_dataloader
+from data_pipeline.augmentation import create_condition_dataloader
 from evaluation.classifier import DefectClassifier, evaluate_classifier
 
 
@@ -132,13 +133,15 @@ def train_one_run(
     print("AMP:", amp_enabled)
     print("=" * 65)
 
-    train_loader = create_dataloader(
+    train_loader = create_condition_dataloader(
         list_file="data_prep/train{}.csv".format(size),
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
         seed=seed,
-    )
+
+        condition=args.condition,
+        size=size,)
 
     val_loader = create_dataloader(
         list_file=data_config["validation_file"],
@@ -315,6 +318,13 @@ def train_one_run(
 def main():
     parser = argparse.ArgumentParser(
         description="Train a ResNet-18 defect classifier."
+    )
+
+    parser.add_argument(
+        "--condition",
+        choices=["real", "vae", "ddpm", "oversample"],
+        default="real",
+        help="Training data condition.",
     )
 
     parser.add_argument(

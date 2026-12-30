@@ -37,3 +37,25 @@ reduction is necessary.
 
 Epoch estimates include training steps only. They exclude
 validation, checkpoint saving, and sample generation.
+
+## ResNet-18 Classifier
+
+### Benchmark configuration
+- Dataset: train100
+- Batch size: 64
+- Warm-up steps: 5
+- Measured steps: 20
+- Optimizer: AdamW
+- Precision: Automatic Mixed Precision (AMP)
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Mean training step | 0.4721 s |
+| Peak allocated VRAM | 0.263 GB |
+| train100 batches per epoch | 10 |
+| train100 estimated training time | 4.72 s |
+
+Epoch estimates include training steps only. They exclude
+validation, checkpoint saving, and sample generation.

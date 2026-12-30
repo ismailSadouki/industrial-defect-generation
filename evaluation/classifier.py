@@ -17,6 +17,34 @@ class DefectClassifier(nn.Module):
         in_features = self.backbone.fc.in_features
         self.backbone.fc = nn.Linear(in_features, num_classes)
 
+
+    def extract_features(self, x):
+        """Extract 512-dimensional penultimate ResNet-18 features.
+
+        Args:
+            x: Tensor of shape (B, 3, H, W).
+
+        Returns:
+            Features of shape (B, 512).
+        """
+        if x.ndim != 4 or x.size(1) != 3:
+            raise ValueError("Expected input shape (B, 3, H, W).")
+
+        backbone = self.backbone
+
+        x = backbone.conv1(x)
+        x = backbone.bn1(x)
+        x = backbone.relu(x)
+        x = backbone.maxpool(x)
+
+        x = backbone.layer1(x)
+        x = backbone.layer2(x)
+        x = backbone.layer3(x)
+        x = backbone.layer4(x)
+
+        x = backbone.avgpool(x)
+        return torch.flatten(x, 1)
+
     def forward(self, x):
         """Return class logits.
 
