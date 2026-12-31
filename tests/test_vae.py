@@ -123,3 +123,85 @@ def test_gradient_flow():
 
     assert model.encoder.fc_mu.weight.grad is not None
     assert model.decoder.fc[0].weight.grad is not None
+
+
+def test_reparameterize_with_fixed_noise(monkeypatch):
+    mu = torch.randn(4, 128)
+    logvar = torch.randn(4, 128)
+    eps = torch.full_like(mu, 0.5)
+
+    monkeypatch.setattr(torch, "randn_like", lambda x: eps)
+
+    z = reparameterize(mu, logvar)
+    expected = mu + torch.exp(0.5 * logvar) * eps
+
+    assert torch.allclose(z, expected)
+
+
+def test_tiny_batch_overfit():
+    torch.manual_seed(42)
+
+    model = ConditionalVAE()
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+    x = torch.rand(32, 3, 64, 64) * 2 - 1
+    y = torch.arange(32) % 6
+
+    model.train()
+
+    with torch.no_grad():
+        x_hat, _, _ = model(x, y)
+        initial_recon = reconstruction_loss(x_hat, x).mean().item()
+
+    for _ in range(150):
+        optimizer.zero_grad()
+
+        x_hat, mu, logvar = model(x, y)
+        loss, _, _ = vae_loss(x_hat, x, mu, logvar, beta=0.0)
+
+        loss.backward()
+        optimizer.step()
+
+    with torch.no_grad():
+        x_hat, _, _ = model(x, y)
+        final_recon = reconstruction_loss(x_hat, x).mean().item()
+
+    assert final_recon <= initial_recon * 0.5
+
+
+def test_checkpoint_save_load_and_conditional_generation(tmp_path):
+    from models.vae_generator import VAEGenerator
+
+    torch.manual_seed(42)
+
+    model = ConditionalVAE()
+    checkpoint_path = tmp_path / "vae_test.pt"
+
+    checkpoint = {
+        "model": model.state_dict(),
+        "config": {
+            "model": {
+                "num_classes": 6,
+                "latent_dim": 128,
+            }
+        },
+    }
+
+    torch.save(checkpoint, checkpoint_path)
+
+    generator = VAEGenerator(checkpoint_path, device="cpu")
+
+    X1, Y1 = generator.generate(range(6), n_per_label=2, seed=42)
+    X2, Y2 = generator.generate(range(6), n_per_label=2, seed=42)
+
+    assert X1.shape == (12, 3, 64, 64)
+    assert Y1.shape == (12,)
+    assert Y1.dtype == torch.long
+    assert torch.equal(Y1, Y2)
+    assert torch.allclose(X1, X2)
+    assert torch.all((X1 >= -1) & (X1 <= 1))
+
+    assert torch.equal(
+        torch.bincount(Y1, minlength=6),
+        torch.full((6,), 2),
+    )

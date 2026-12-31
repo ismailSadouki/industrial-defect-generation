@@ -1,0 +1,30 @@
+model:
+  name: cwgan_gp
+  num_classes: 6
+  latent_dim: 128
+  generator_embedding_dim: 32
+  critic_embedding_dim: 16
+  image_channels: 3
+  image_size: 64
+
+training:
+  epochs: 1
+  batch_size: 32
+  learning_rate: 0.0001
+  betas: [0.0, 0.9]
+  n_critic: 5
+  lambda_gp: 10.0
+  num_workers: 0
+
+data:
+  train_root: data
+  val_root: data
+  sizes: [20, 100]
+
+logging:
+  checkpoint_dir: checkpoints
+  results_dir: results
+  save_every: 20
+  save_last: true
+
+seed: 42
