@@ -1,5 +1,9 @@
 import random
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import torch
 from PIL import Image, ImageDraw
@@ -14,6 +18,7 @@ CLASSES = [
 GENERATORS = [
     ("Real test", None),
     ("CVAE-20", "synth/full/vae_20"),
+    ("ResCVAE-20", "synth/rescvae_20"),
     ("DDPM-20", "synth/full/ddpm_20"),
     ("CVAE-100", "synth/full/vae_100"),
     ("DDPM-100", "synth/full/ddpm_100"),
@@ -56,7 +61,7 @@ def main():
             )
 
     row_height = SIZE + GAP
-    section_height = 5 * row_height + 30
+    section_height = len(GENERATORS) * row_height + 30
     width = LEFT + N * (SIZE + GAP) + GAP
     height = TOP + len(CLASSES) * section_height
 

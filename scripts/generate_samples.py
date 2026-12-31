@@ -8,10 +8,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 from PIL import Image
 
 from common.core import get_device, load_checkpoint, seed_everything
 from models.vae_generator import VAEGenerator
+from models.rescvae_generator import ResCVAEGenerator
 from models.ddpm_generator import DDPMGenerator
 
 
@@ -26,7 +31,7 @@ def parse_args():
 
     parser.add_argument(
         "--model",
-        choices=["vae", "ddpm"],
+        choices=["vae", "rescvae", "ddpm"],
         required=True,
     )
     parser.add_argument(
@@ -148,6 +153,8 @@ def main():
 
     if args.model == "vae":
         generator = VAEGenerator(ckpt_path, device=device)
+    elif args.model == "rescvae":
+        generator = ResCVAEGenerator(ckpt_path, device=device)
     else:
         generator = DDPMGenerator(
             ckpt_path,
