@@ -1,0 +1,7 @@
+{
+  "size": 100,
+  "seed": 42,
+  "best_epoch": 63,
+  "best_val_loss": 1520.969895400386,
+  "checkpoint_dir": "checkpoints/cvae__size100__seed42__20261230-191932"
+}

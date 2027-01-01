@@ -1,0 +1,29 @@
+{
+  "model": "vae",
+  "training_size": 20,
+  "checkpoint": "/home/ismail/Documents/5eme/asri/industrial-defect-generation/checkpoints/cvae__size20__seed42__20261230-191903/ckpt_best.pt",
+  "seed": 42,
+  "n_per_class": 8,
+  "num_classes": 6,
+  "total_images": 48,
+  "image_shape": [
+    3,
+    64,
+    64
+  ],
+  "image_range": [
+    -1,
+    1
+  ],
+  "class_to_idx": {
+    "No Defect": 0,
+    "Spaghetti": 1,
+    "Stringing": 2,
+    "Warping": 3,
+    "Layer Shifting": 4,
+    "Under Extrusion": 5
+  },
+  "config_sha256": "1bc80c2fb4f1d41e34965fdbecac3cbb8cc2d85fb049c1fdd19807b33717ace6",
+  "git_commit": "90e9a477c0f2e254338f82d43ff0cc55952238d2",
+  "timestamp_utc": "2026-12-30T19:25:43.495682+00:00"
+}

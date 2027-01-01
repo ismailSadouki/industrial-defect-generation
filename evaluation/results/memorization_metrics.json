@@ -1,0 +1,741 @@
+{
+  "feature_extractor": "runs/classifier__size100__seed0__20261230-184537/ckpt_best.pt",
+  "feature_dimension": 512,
+  "threshold_definition": "1st percentile of real train-to-train nearest-neighbor distances, excluding self",
+  "classes": [
+    "No Defect",
+    "Spaghetti",
+    "Stringing",
+    "Warping",
+    "Layer Shifting",
+    "Under Extrusion"
+  ],
+  "generators": {
+    "vae_20": {
+      "per_class": {
+        "No Defect": {
+          "generated_nn_mean": 0.5316760390175655,
+          "generated_nn_median": 0.5348113577051985,
+          "generated_nn_q05": 0.32042780862928655,
+          "generated_nn_min": 0.245316661853655,
+          "threshold_tau": 0.168178200743793,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.24045133410797725,
+          "real_nn_median": 0.22767332585379735
+        },
+        "Spaghetti": {
+          "generated_nn_mean": 0.39225020463009036,
+          "generated_nn_median": 0.3717186390731706,
+          "generated_nn_q05": 0.25302078223453994,
+          "generated_nn_min": 0.2205052122238344,
+          "threshold_tau": 0.2237486886588551,
+          "fraction_below_tau": 0.005,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2797568832348203,
+          "real_nn_median": 0.2627242801500317
+        },
+        "Stringing": {
+          "generated_nn_mean": 0.3574630430535634,
+          "generated_nn_median": 0.3204609895176529,
+          "generated_nn_q05": 0.21771828932775908,
+          "generated_nn_min": 0.18337175478772735,
+          "threshold_tau": 0.2021802546083393,
+          "fraction_below_tau": 0.025,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2843823246098025,
+          "real_nn_median": 0.2857211596781241
+        },
+        "Warping": {
+          "generated_nn_mean": 0.6304767429409912,
+          "generated_nn_median": 0.6440958473943601,
+          "generated_nn_q05": 0.43196349101787884,
+          "generated_nn_min": 0.3560934944382207,
+          "threshold_tau": 0.1839008867393965,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2916532286463132,
+          "real_nn_median": 0.27892400571045894
+        },
+        "Layer Shifting": {
+          "generated_nn_mean": 0.6037201995191357,
+          "generated_nn_median": 0.6003329008065443,
+          "generated_nn_q05": 0.40473172657653483,
+          "generated_nn_min": 0.3169694013087496,
+          "threshold_tau": 0.1307378976366554,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2328839996982599,
+          "real_nn_median": 0.20904519774700053
+        },
+        "Under Extrusion": {
+          "generated_nn_mean": 0.40665284999938195,
+          "generated_nn_median": 0.3915942483818664,
+          "generated_nn_q05": 0.2414577322052153,
+          "generated_nn_min": 0.21141621185347875,
+          "threshold_tau": 0.18982830243233448,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2817387989465932,
+          "real_nn_median": 0.2558004621478926
+        }
+      },
+      "exact_duplicates": {
+        "No Defect": {
+          "count": 0,
+          "pairs": []
+        },
+        "Spaghetti": {
+          "count": 0,
+          "pairs": []
+        },
+        "Stringing": {
+          "count": 0,
+          "pairs": []
+        },
+        "Warping": {
+          "count": 0,
+          "pairs": []
+        },
+        "Layer Shifting": {
+          "count": 0,
+          "pairs": []
+        },
+        "Under Extrusion": {
+          "count": 0,
+          "pairs": []
+        }
+      },
+      "flagged_pairs": {
+        "No Defect": [],
+        "Spaghetti": [
+          {
+            "generated_path": "synth/full/vae_20/Spaghetti/00096.png",
+            "real_train_path": "data/train/Spaghetti/1370e622e97b31b2a7e2d17808688397b6b836b19885e3c4f807241a1c6ec89b_77243aa2_jpg.rf.e31b77ae8fbb795d2f4763e8b6687280.jpg",
+            "distance": 0.2205052122238344,
+            "threshold": 0.2237486886588551
+          }
+        ],
+        "Stringing": [
+          {
+            "generated_path": "synth/full/vae_20/Stringing/00001.png",
+            "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg",
+            "distance": 0.18337175478772735,
+            "threshold": 0.2021802546083393
+          },
+          {
+            "generated_path": "synth/full/vae_20/Stringing/00102.png",
+            "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg",
+            "distance": 0.1909092768021634,
+            "threshold": 0.2021802546083393
+          },
+          {
+            "generated_path": "synth/full/vae_20/Stringing/00113.png",
+            "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg",
+            "distance": 0.1926003691136702,
+            "threshold": 0.2021802546083393
+          },
+          {
+            "generated_path": "synth/full/vae_20/Stringing/00119.png",
+            "real_train_path": "data/train/Stringing/6e63e1257b74bec7805c6493591946207321ab692206338ab03141885734432e_6e63e125_jpg.rf.86df99d1cec783c6a0a25046a94f6a9e.jpg",
+            "distance": 0.19606320331792593,
+            "threshold": 0.2021802546083393
+          },
+          {
+            "generated_path": "synth/full/vae_20/Stringing/00175.png",
+            "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg",
+            "distance": 0.19622393575421102,
+            "threshold": 0.2021802546083393
+          }
+        ],
+        "Warping": [],
+        "Layer Shifting": [],
+        "Under Extrusion": []
+      },
+      "top_10_closest_pairs": [
+        {
+          "class": "Stringing",
+          "distance": 0.18337175478772735,
+          "generated_path": "synth/full/vae_20/Stringing/00001.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.1909092768021634,
+          "generated_path": "synth/full/vae_20/Stringing/00102.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.1926003691136702,
+          "generated_path": "synth/full/vae_20/Stringing/00113.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.19606320331792593,
+          "generated_path": "synth/full/vae_20/Stringing/00119.png",
+          "real_train_path": "data/train/Stringing/6e63e1257b74bec7805c6493591946207321ab692206338ab03141885734432e_6e63e125_jpg.rf.86df99d1cec783c6a0a25046a94f6a9e.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.19622393575421102,
+          "generated_path": "synth/full/vae_20/Stringing/00175.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.20270295209687827,
+          "generated_path": "synth/full/vae_20/Stringing/00108.png",
+          "real_train_path": "data/train/Stringing/f128220583e20f3ba4e2f3a81b7cc3ab727175b2e6cb1c052ef0bd466d1122c5_29ea7e2e_jpg.rf.3c0330122489b96dfdadba5ad736507c.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.2043938007162694,
+          "generated_path": "synth/full/vae_20/Stringing/00029.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.21141621185347875,
+          "generated_path": "synth/full/vae_20/Under Extrusion/00135.png",
+          "real_train_path": "data/train/Under Extrusion/image_729_e3ac7723_jpg.rf.5789be703c7b824f30acee207729d4e3.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.2122634513650489,
+          "generated_path": "synth/full/vae_20/Stringing/00155.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.21578746315045194,
+          "generated_path": "synth/full/vae_20/Stringing/00171.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        }
+      ]
+    },
+    "ddpm_20": {
+      "per_class": {
+        "No Defect": {
+          "generated_nn_mean": 0.6164186777058847,
+          "generated_nn_median": 0.616260029695429,
+          "generated_nn_q05": 0.5551692829105112,
+          "generated_nn_min": 0.49676672979963843,
+          "threshold_tau": 0.168178200743793,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.24045133410797725,
+          "real_nn_median": 0.22767332585379735
+        },
+        "Spaghetti": {
+          "generated_nn_mean": 0.553302392773561,
+          "generated_nn_median": 0.5538928143312523,
+          "generated_nn_q05": 0.5061193741349774,
+          "generated_nn_min": 0.4767195431239498,
+          "threshold_tau": 0.2237486886588551,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2797568832348203,
+          "real_nn_median": 0.2627242801500317
+        },
+        "Stringing": {
+          "generated_nn_mean": 0.5915160486281245,
+          "generated_nn_median": 0.5878912445686515,
+          "generated_nn_q05": 0.5354744766531319,
+          "generated_nn_min": 0.5141920882530879,
+          "threshold_tau": 0.2021802546083393,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2843823246098025,
+          "real_nn_median": 0.2857211596781241
+        },
+        "Warping": {
+          "generated_nn_mean": 0.7467553611600259,
+          "generated_nn_median": 0.7488651566207404,
+          "generated_nn_q05": 0.6860012834140938,
+          "generated_nn_min": 0.5989617047084628,
+          "threshold_tau": 0.1839008867393965,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2916532286463132,
+          "real_nn_median": 0.27892400571045894
+        },
+        "Layer Shifting": {
+          "generated_nn_mean": 0.905466481781991,
+          "generated_nn_median": 0.9071235958286922,
+          "generated_nn_q05": 0.8608494051041577,
+          "generated_nn_min": 0.8319580023618054,
+          "threshold_tau": 0.1307378976366554,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2328839996982599,
+          "real_nn_median": 0.20904519774700053
+        },
+        "Under Extrusion": {
+          "generated_nn_mean": 0.9100924922482563,
+          "generated_nn_median": 0.911711870712812,
+          "generated_nn_q05": 0.8682278824776107,
+          "generated_nn_min": 0.8419583463118492,
+          "threshold_tau": 0.18982830243233448,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 20,
+          "real_nn_mean": 0.2817387989465932,
+          "real_nn_median": 0.2558004621478926
+        }
+      },
+      "exact_duplicates": {
+        "No Defect": {
+          "count": 0,
+          "pairs": []
+        },
+        "Spaghetti": {
+          "count": 0,
+          "pairs": []
+        },
+        "Stringing": {
+          "count": 0,
+          "pairs": []
+        },
+        "Warping": {
+          "count": 0,
+          "pairs": []
+        },
+        "Layer Shifting": {
+          "count": 0,
+          "pairs": []
+        },
+        "Under Extrusion": {
+          "count": 0,
+          "pairs": []
+        }
+      },
+      "flagged_pairs": {
+        "No Defect": [],
+        "Spaghetti": [],
+        "Stringing": [],
+        "Warping": [],
+        "Layer Shifting": [],
+        "Under Extrusion": []
+      },
+      "top_10_closest_pairs": [
+        {
+          "class": "Spaghetti",
+          "distance": 0.4767195431239498,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00133.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.4802651362624722,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00120.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.4899051947789281,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00100.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.49382018054126053,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00061.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "No Defect",
+          "distance": 0.49676672979963843,
+          "generated_path": "synth/full/ddpm_20/No Defect/00190.png",
+          "real_train_path": "data/train/No Defect/image_1686_be3c311a_jpg.rf.7ff6563658bc81e73ba815a4e5a62b42.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.4984765895168876,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00168.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.5022101867191621,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00026.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.5023560279190334,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00140.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.5027302237570841,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00105.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.504044849086449,
+          "generated_path": "synth/full/ddpm_20/Spaghetti/00065.png",
+          "real_train_path": "data/train/Spaghetti/783145fa3dd6ec177a904f8ca055f07da6b40a76e3d5f28a3dd2e134df762197_e26c3ba5_jpg.rf.bf1d975fe3017e3b8321f9dc4d1d6a26.jpg"
+        }
+      ]
+    },
+    "vae_100": {
+      "per_class": {
+        "No Defect": {
+          "generated_nn_mean": 0.40470755342683545,
+          "generated_nn_median": 0.3974608526994182,
+          "generated_nn_q05": 0.22286554282474733,
+          "generated_nn_min": 0.1762983905249554,
+          "threshold_tau": 0.14127263492895445,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.21804006162407155,
+          "real_nn_median": 0.21567504870189147
+        },
+        "Spaghetti": {
+          "generated_nn_mean": 0.39671053194563954,
+          "generated_nn_median": 0.3648449653004925,
+          "generated_nn_q05": 0.22907708928652,
+          "generated_nn_min": 0.2045952988991921,
+          "threshold_tau": 0.13501177483836552,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.23932532971884574,
+          "real_nn_median": 0.23376335978877671
+        },
+        "Stringing": {
+          "generated_nn_mean": 0.3361009174480557,
+          "generated_nn_median": 0.3302528859897297,
+          "generated_nn_q05": 0.2178833719371322,
+          "generated_nn_min": 0.18788414564443576,
+          "threshold_tau": 0.044435379847309386,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.24011650949824748,
+          "real_nn_median": 0.2513158265020041
+        },
+        "Warping": {
+          "generated_nn_mean": 0.5801371574455323,
+          "generated_nn_median": 0.5842068111826276,
+          "generated_nn_q05": 0.43490293330896057,
+          "generated_nn_min": 0.3647876716487327,
+          "threshold_tau": 0.06017565692429605,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.25491408045036956,
+          "real_nn_median": 0.2583334886587001
+        },
+        "Layer Shifting": {
+          "generated_nn_mean": 0.5641114820337905,
+          "generated_nn_median": 0.5762038557074219,
+          "generated_nn_q05": 0.3237605413359295,
+          "generated_nn_min": 0.23575379014210027,
+          "threshold_tau": 0.042030320862920474,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.2004522268017766,
+          "real_nn_median": 0.20225071363786923
+        },
+        "Under Extrusion": {
+          "generated_nn_mean": 0.38946221231186456,
+          "generated_nn_median": 0.36489938901281244,
+          "generated_nn_q05": 0.2090673420597272,
+          "generated_nn_min": 0.17204085737144575,
+          "threshold_tau": 0.028634303827084828,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.24071193834108084,
+          "real_nn_median": 0.2290696243450801
+        }
+      },
+      "exact_duplicates": {
+        "No Defect": {
+          "count": 0,
+          "pairs": []
+        },
+        "Spaghetti": {
+          "count": 0,
+          "pairs": []
+        },
+        "Stringing": {
+          "count": 0,
+          "pairs": []
+        },
+        "Warping": {
+          "count": 0,
+          "pairs": []
+        },
+        "Layer Shifting": {
+          "count": 0,
+          "pairs": []
+        },
+        "Under Extrusion": {
+          "count": 0,
+          "pairs": []
+        }
+      },
+      "flagged_pairs": {
+        "No Defect": [],
+        "Spaghetti": [],
+        "Stringing": [],
+        "Warping": [],
+        "Layer Shifting": [],
+        "Under Extrusion": []
+      },
+      "top_10_closest_pairs": [
+        {
+          "class": "Under Extrusion",
+          "distance": 0.17204085737144575,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00176.png",
+          "real_train_path": "data/train/Under Extrusion/6ae13c694a8bd2c706b427d15dfd8053e214a7ed85265a9e0d83d2ff4c8b22d1_9a7425eb_jpg.rf.42fb21da7a760dad95179babace80c99.jpg"
+        },
+        {
+          "class": "No Defect",
+          "distance": 0.1762983905249554,
+          "generated_path": "synth/full/vae_100/No Defect/00100.png",
+          "real_train_path": "data/train/No Defect/image_6989_42af6f41_jpg.rf.f8cebc497941c648ca43dfc6f433675f.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.17999590710904478,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00026.png",
+          "real_train_path": "data/train/Under Extrusion/f2a634b93cfcb98c6d519c750db6822958891b2a88596a0441b25d162b6b97b3_f2a634b9_jpg.rf.910784dda24f60c56b69d98d27632bed.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.1819632900597284,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00041.png",
+          "real_train_path": "data/train/Under Extrusion/image_005_ae6fcd4d_jpg.rf.70870caa6a96e41a090da013662905f5.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.18504798242545095,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00035.png",
+          "real_train_path": "data/train/Under Extrusion/image_005_ae6fcd4d_jpg.rf.70870caa6a96e41a090da013662905f5.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.1873760366119789,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00174.png",
+          "real_train_path": "data/train/Under Extrusion/image_005_ae6fcd4d_jpg.rf.70870caa6a96e41a090da013662905f5.jpg"
+        },
+        {
+          "class": "Under Extrusion",
+          "distance": 0.18752128683664587,
+          "generated_path": "synth/full/vae_100/Under Extrusion/00131.png",
+          "real_train_path": "data/train/Under Extrusion/6ae13c694a8bd2c706b427d15dfd8053e214a7ed85265a9e0d83d2ff4c8b22d1_9a7425eb_jpg.rf.42fb21da7a760dad95179babace80c99.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.18788414564443576,
+          "generated_path": "synth/full/vae_100/Stringing/00070.png",
+          "real_train_path": "data/train/Stringing/a8ab4a66f17cae53729d845220a3906498cb3ec2eee2a2ff796a21b323c617ef_8e5e5f27_jpg.rf.05bf8ccb83f05256dac7b0f5b92a7e0a.jpg"
+        },
+        {
+          "class": "No Defect",
+          "distance": 0.1928138355525871,
+          "generated_path": "synth/full/vae_100/No Defect/00197.png",
+          "real_train_path": "data/train/No Defect/image_6136_a9a1432f_jpg.rf.52758049c8940d2012f86667c9426371.jpg"
+        },
+        {
+          "class": "Stringing",
+          "distance": 0.19752958702949266,
+          "generated_path": "synth/full/vae_100/Stringing/00171.png",
+          "real_train_path": "data/train/Stringing/75f8ec710e3c9a6e0e243fe93088d17e64b8ca76e13c5503e601f5fc54494898_75f8ec71_jpg.rf.081f18e41bc94458de7f6ca2964d1c63.jpg"
+        }
+      ]
+    },
+    "ddpm_100": {
+      "per_class": {
+        "No Defect": {
+          "generated_nn_mean": 0.7217729505273565,
+          "generated_nn_median": 0.7304336778405531,
+          "generated_nn_q05": 0.5421833869459083,
+          "generated_nn_min": 0.3372919481886648,
+          "threshold_tau": 0.14127263492895445,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.21804006162407155,
+          "real_nn_median": 0.21567504870189147
+        },
+        "Spaghetti": {
+          "generated_nn_mean": 0.3861181199917834,
+          "generated_nn_median": 0.3676201250050813,
+          "generated_nn_q05": 0.2227113391347584,
+          "generated_nn_min": 0.18009490394006533,
+          "threshold_tau": 0.13501177483836552,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.23932532971884574,
+          "real_nn_median": 0.23376335978877671
+        },
+        "Stringing": {
+          "generated_nn_mean": 0.43040547376032123,
+          "generated_nn_median": 0.43029932650113356,
+          "generated_nn_q05": 0.3058391551153052,
+          "generated_nn_min": 0.23377109215034356,
+          "threshold_tau": 0.044435379847309386,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.24011650949824748,
+          "real_nn_median": 0.2513158265020041
+        },
+        "Warping": {
+          "generated_nn_mean": 0.5656971564109164,
+          "generated_nn_median": 0.5723139746066318,
+          "generated_nn_q05": 0.36295847537300574,
+          "generated_nn_min": 0.2637135900578438,
+          "threshold_tau": 0.06017565692429605,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.25491408045036956,
+          "real_nn_median": 0.2583334886587001
+        },
+        "Layer Shifting": {
+          "generated_nn_mean": 0.5766170103549988,
+          "generated_nn_median": 0.5748574459137406,
+          "generated_nn_q05": 0.40120840404648156,
+          "generated_nn_min": 0.3324452092797131,
+          "threshold_tau": 0.042030320862920474,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.2004522268017766,
+          "real_nn_median": 0.20225071363786923
+        },
+        "Under Extrusion": {
+          "generated_nn_mean": 0.7555217930682312,
+          "generated_nn_median": 0.763769969008967,
+          "generated_nn_q05": 0.6106872788680477,
+          "generated_nn_min": 0.5162040740422138,
+          "threshold_tau": 0.028634303827084828,
+          "fraction_below_tau": 0.0,
+          "n_generated": 200,
+          "n_real_train": 100,
+          "real_nn_mean": 0.24071193834108084,
+          "real_nn_median": 0.2290696243450801
+        }
+      },
+      "exact_duplicates": {
+        "No Defect": {
+          "count": 0,
+          "pairs": []
+        },
+        "Spaghetti": {
+          "count": 0,
+          "pairs": []
+        },
+        "Stringing": {
+          "count": 0,
+          "pairs": []
+        },
+        "Warping": {
+          "count": 0,
+          "pairs": []
+        },
+        "Layer Shifting": {
+          "count": 0,
+          "pairs": []
+        },
+        "Under Extrusion": {
+          "count": 0,
+          "pairs": []
+        }
+      },
+      "flagged_pairs": {
+        "No Defect": [],
+        "Spaghetti": [],
+        "Stringing": [],
+        "Warping": [],
+        "Layer Shifting": [],
+        "Under Extrusion": []
+      },
+      "top_10_closest_pairs": [
+        {
+          "class": "Spaghetti",
+          "distance": 0.18009490394006533,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00002.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.1835277200283115,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00133.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.19050618257093027,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00036.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.19271527752928222,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00058.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.19533330933094403,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00191.png",
+          "real_train_path": "data/train/Spaghetti/aacb300466a158377e540b89c8162c86610130714766f1d0687685bc2a5b74e3_4322fcd5_jpg.rf.a308aa2710b72a79c4a52c4bef022a45.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.19969347008206592,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00020.png",
+          "real_train_path": "data/train/Spaghetti/aacb300466a158377e540b89c8162c86610130714766f1d0687685bc2a5b74e3_4322fcd5_jpg.rf.a308aa2710b72a79c4a52c4bef022a45.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.20901073131854042,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00091.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.21063719816231727,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00125.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.21537206117216107,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00184.png",
+          "real_train_path": "data/train/Spaghetti/8f9281e2b468d69560a9c05a07e9986bda2b7d111e39165e105dd54ca1c6ce0d_115cf573_jpg.rf.3b83f9240488782a19371b548903448e.jpg"
+        },
+        {
+          "class": "Spaghetti",
+          "distance": 0.21907155977508636,
+          "generated_path": "synth/full/ddpm_100/Spaghetti/00100.png",
+          "real_train_path": "data/train/Spaghetti/9868fae3195b807ea8b29571e60aab4094ce9b08a6f7d9b8b3b4d92ee3722b7e_9868fae3_jpg.rf.a88adbccd2cff273140723f891af16ed.jpg"
+        }
+      ]
+    }
+  }
+}

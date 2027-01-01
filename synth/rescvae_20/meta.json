@@ -1,0 +1,29 @@
+{
+  "model": "rescvae",
+  "training_size": 20,
+  "checkpoint": "/home/ismail/Documents/5eme/asri/industrial-defect-generation/checkpoints/rescvae__size20__seed42__20261231-152557/ckpt_best.pt",
+  "seed": 42,
+  "n_per_class": 8,
+  "num_classes": 6,
+  "total_images": 48,
+  "image_shape": [
+    3,
+    64,
+    64
+  ],
+  "image_range": [
+    -1,
+    1
+  ],
+  "class_to_idx": {
+    "No Defect": 0,
+    "Spaghetti": 1,
+    "Stringing": 2,
+    "Warping": 3,
+    "Layer Shifting": 4,
+    "Under Extrusion": 5
+  },
+  "config_sha256": "a6f12dc8b08c33bf143c86938641d995adda2d8daa723398f9237395e68f898e",
+  "git_commit": "11caea77f70688c6605ffb5a435de26b7dfbc8f5",
+  "timestamp_utc": "2026-12-31T15:27:40.011904+00:00"
+}

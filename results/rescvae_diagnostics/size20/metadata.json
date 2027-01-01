@@ -1,0 +1,14 @@
+{
+  "checkpoint": "checkpoints/rescvae__size100__seed42__20261231-162442/ckpt_best.pt",
+  "checkpoint_epoch": 54,
+  "best_epoch": 54,
+  "best_val_loss": 803.9650678639166,
+  "device": "cpu",
+  "latent_shape_per_image": [
+    32,
+    8,
+    8
+  ],
+  "n_per_class": 4,
+  "reconstruction_mse": 0.03143917769193649
+}

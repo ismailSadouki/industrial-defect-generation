@@ -1,0 +1,16 @@
+{
+  "training_size": 100,
+  "checkpoint": "checkpoints/cvae__size100__seed42__20261230-191932/ckpt_best.pt",
+  "checkpoint_epoch": 63,
+  "best_epoch": 63,
+  "best_val_loss": 1520.969895400386,
+  "device": "cpu",
+  "class_to_idx": {
+    "No Defect": 0,
+    "Spaghetti": 1,
+    "Stringing": 2,
+    "Warping": 3,
+    "Layer Shifting": 4,
+    "Under Extrusion": 5
+  }
+}

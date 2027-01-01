@@ -1,0 +1,8 @@
+{
+  "model": "rescvae",
+  "size": 20,
+  "seed": 42,
+  "best_epoch": 81,
+  "best_val_loss": 1024.371934524471,
+  "checkpoint_dir": "checkpoints/rescvae__size20__seed42__20261231-152557"
+}
