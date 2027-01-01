@@ -1,0 +1,59 @@
+model:
+  name: cddpm_v2
+  num_classes: 6
+  image_channels: 3
+  image_size: 64
+  channels: [48, 96, 192, 256]
+  time_dim: 128
+  class_dim: 64
+  condition_dim: 512
+  attention_resolutions: [8]
+
+diffusion:
+  timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  schedule: linear
+  prediction_type: epsilon
+  sampling:
+    method: ddim
+    steps: 50
+    eta: 0.0
+    preview_steps: 25
+
+training:
+  epochs: 100
+  batch_size: 4
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0001
+  gradient_clip: 1.0
+  amp: true
+  num_workers: 2
+
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 0.0001
+
+optimizer:
+  name: AdamW
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+
+ema:
+  enabled: true
+  decay: 0.999
+
+data:
+  train_root: data
+  val_root: data
+  sizes: [20, 100]
+
+logging:
+  checkpoint_dir: checkpoints/ddpm_v2
+  results_dir: results/ddpm_v2
+  sample_every: 10
+  save_last: true
+  save_best: true
+
+seed: 42

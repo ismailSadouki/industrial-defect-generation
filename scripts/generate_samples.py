@@ -18,6 +18,7 @@ from common.core import get_device, load_checkpoint, seed_everything
 from models.vae_generator import VAEGenerator
 from models.rescvae_generator import ResCVAEGenerator
 from models.ddpm_generator import DDPMGenerator
+from models.ddpm_v2_generator import DDPMV2Generator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ def parse_args():
 
     parser.add_argument(
         "--model",
-        choices=["vae", "rescvae", "ddpm"],
+        choices=["vae", "rescvae", "ddpm", "ddpm_v2"],
         required=True,
     )
     parser.add_argument(
@@ -155,6 +156,12 @@ def main():
         generator = VAEGenerator(ckpt_path, device=device)
     elif args.model == "rescvae":
         generator = ResCVAEGenerator(ckpt_path, device=device)
+    elif args.model == "ddpm_v2":
+        generator = DDPMV2Generator(
+            ckpt_path,
+            device=device,
+            batch_size=args.batch_size,
+        )
     else:
         generator = DDPMGenerator(
             ckpt_path,
